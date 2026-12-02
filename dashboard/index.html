@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#board-title">Skip to the board</a>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Sealed snapshot · DefiLlama protocols</p>
+    <h1>Token Radar</h1>
+    <p class="lede">Every protocol that records no token, ranked by what its token would be worth if the
+    protocol's record stayed as it is — and what to do to farm each one before it launches.</p>
+    <dl class="stats" id="stats"></dl>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card" id="model-card" aria-labelledby="model-title">
+    <h2 id="model-title">How the value is worked out</h2>
+    <p id="model-text"></p>
+    <p class="fine" id="model-fine"></p>
+  </section>
+
+  <section class="card" aria-labelledby="board-title">
+    <div class="board-head">
+      <h2 id="board-title">The board</h2>
+      <p class="count" id="row-count" aria-live="polite"></p>
+    </div>
+    <div class="controls" role="search">
+      <label>Search <input id="q" type="search" placeholder="Name, slug, category or chain…" autocomplete="off"></label>
+      <label>Category <select id="cat"><option value="">All categories</option></select></label>
+      <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+      <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+      <label>Sort <select id="sort">
+        <option value="rank">Rank</option>
+        <option value="implied">Implied value</option>
+        <option value="tvl">TVL</option>
+        <option value="change">7-day change</option>
+        <option value="age">Age</option>
+        <option value="name">Name</option>
+      </select></label>
+    </div>
+    <div class="table-wrap">
+      <table id="board">
+        <thead><tr>
+          <th data-sort="rank" scope="col"><button type="button">Rank</button></th>
+          <th data-sort="name" scope="col"><button type="button">Protocol</button></th>
+          <th data-sort="cat" scope="col"><button type="button">Category</button></th>
+          <th data-sort="chain" scope="col"><button type="button">Chains</button></th>
+          <th data-sort="tvl" scope="col" class="num"><button type="button">TVL</button></th>
+          <th data-sort="change" scope="col" class="num"><button type="button">7d</button></th>
+          <th data-sort="age" scope="col" class="num"><button type="button">Age</button></th>
+          <th data-sort="implied" scope="col" class="num"><button type="button">Implied value</button></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="empty" hidden>No protocol matches this filter. Clear the search or widen the filters.</p>
+  </section>
+
+  <section class="card detail" id="detail" aria-labelledby="detail-title" hidden></section>
+
+  <section class="card" aria-labelledby="live-title">
+    <h2 id="live-title">Already trading — the market's own values</h2>
+    <p>These protocols already have a token, so they are not ranked. They are the comparables the
+    model is calibrated on: each category's multiple is the median market-cap-to-TVL ratio of the
+    live-token protocols in that category.</p>
+    <div class="table-wrap">
+      <table id="live">
+        <thead><tr>
+          <th scope="col">Protocol</th><th scope="col">Category</th><th scope="col">Chains</th>
+          <th scope="col" class="num">TVL</th><th scope="col" class="num">Market cap</th><th scope="col" class="num">MCap / TVL</th>
+        </tr></thead>
+        <tbody id="live-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="notes-title">
+    <h2 id="notes-title">Reading the board</h2>
+    <ul class="notes">
+      <li><strong>Records no token</strong> means the snapshot records no market cap, CoinGecko id or
+      symbol for the protocol. It is not proof the protocol has no token: a record can miss one.</li>
+      <li><strong>Implied value is this entry's own claim</strong>, worked out from the snapshot's
+      figures alone. It does not predict whether or when a token is issued, or what it would trade at.</li>
+      <li><strong>Wrapped, staked and bridged products are left out</strong> — WBTC is Bitcoin on
+      Ethereum, not a protocol waiting on a launch of its own — as are versioned pools and exchanges.</li>
+      <li><strong>Farm plans are generic DeFi steps</strong> sized from each protocol's own TVL,
+      category, chains and age. Check the protocol's own pages before sending funds, and never pay to claim.</li>
+    </ul>
+    <p class="fine" id="source-line"></p>
+  </section>
+</main>
+<footer class="wrap fine">Token Radar · model radar-2 · static page, no network · built from the sealed snapshot only.</footer>
+<noscript><p class="wrap">This dashboard needs JavaScript: it renders its board from the snapshot data beside the page.</p></noscript>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
